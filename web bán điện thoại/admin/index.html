@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <style>
+      /* CSS Cấp 1: Chuyển đổi Login/Dashboard */
+      #loginSection,
+      #dashboardSection {
+        display: none;
+      }
+      #loginSection.active,
+      #dashboardSection.active {
+        display: block;
+      }
+
+      /* CSS Cấp 2: Menu Con (Sidebar Sub-menu) */
+      .sidebar .submenu {
+        display: none;
+        padding-left: 15px;
+        background-color: #3e444a;
+      }
+      .sidebar .submenu.active {
+        display: block;
+      }
+      .sidebar .submenu a {
+        padding: 8px 10px;
+      }
+
+      /* CSS Cấp 3: Chuyển đổi Nội dung Chính */
+      .content-tab {
+        display: none;
+      }
+      .content-tab.active {
+        display: block;
+      }
+
+      /* Bổ sung style cho bảng và code */
+      code {
+        background: #f8f9fa;
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: #e83e8c;
+        font-family: monospace;
+      }
+
+      table button {
+        margin: 0 5px;
+      }
+
+      /* Styles cho quản lý nhập hàng */
+      .import-product-item {
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+        background: #f8f9fa;
+      }
+
+      .import-product-item h3 {
+        margin-top: 0;
+        color: #495057;
+      }
+
+      .search-bar {
+        margin: 20px 0;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      /* Styles cho quản lý tồn kho */
+      .search-filters {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+      }
+
+      .low-stock-warning {
+        background: #fff3cd;
+        border: 1px solid #ffeeba;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 4px;
+      }
+
+      .low-stock-warning h3 {
+        color: #856404;
+        margin-top: 0;
+      }
+
+      #lowStockList {
+        margin-top: 10px;
+      }
+
+      .low-stock {
+        background-color: #fff3cd;
+      }
+
+      /* Style chung cho form và bảng */
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+
+      .button-group {
+        margin-top: 20px;
+      }
+
+      /* Styles cho phần Colors và RAM Options */
+      .color-item,
+      .ram-option-item {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+        align-items: center;
+      }
+
+      .color-item input[type="text"],
+      .ram-option-item input[type="text"] {
+        flex: 1;
+      }
+
+      .color-item input[type="file"] {
+        flex: 2;
+      }
+
+      .ram-option-item input[type="number"] {
+        flex: 1;
+      }
+
+      #addColorBtn,
+      #addRamOptionBtn {
+        margin-top: 10px;
+      }
+
+      .btn-sm {
+        padding: 5px 10px;
+        font-size: 0.875rem;
+      }
+
+      /* Hiển thị bảng sản phẩm */
+      #productListTable td {
+        vertical-align: middle;
+      }
+
+      .product-colors {
+        display: flex;
+        gap: 5px;
+      }
+
+      .color-thumbnail {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px solid #ddd;
+      }
+
+      .login-page {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        background-color: #f4f7f6;
+        padding: 20px;
+      }
+      /* BEGIN manage.css (merged) */
+      .manage-container {
+        padding: 20px 30px;
+        border-radius: 12px;
+        width: 500px;
+      }
+      /* layout for order tables */
+      #order {
+        margin-top: 10px;
+        width: 69vh;
+        border-collapse: collapse;
+        text-align: center;
+      }
+      #order th,
+      #order td {
+        border: 1px solid black;
+        padding: 8px;
+      }
+      /* END manage.css */
+
+      /* BEGIN Detail.css (merged) */
+      .detail-box {
+        background: white;
+        padding: 20px 40px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        width: 600px;
+      }
+      .order-info {
+        margin-bottom: 20px;
+      }
+      #productTable {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+      }
+      #productTable th,
+      #productTable td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: left;
+      }
+      #productTable th {
+        background: #f0f0f0;
+      }
+      .product-img {
+        max-width: 80px;
+        max-height: 80px;
+      }
+      /* END Detail.css */
+
+      /* BEGIN price.css (merged) */
+      .price-container {
+        padding: 20px 30px;
+        border-radius: 10px;
+        width: 600px;
+        background: white;
+      }
+
+      #priceTable,
+      #brandTable {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+      }
+
+      #priceTable th, #priceTable td,
+      #brandTable th, #brandTable td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: center;
+      }     
+
+      #priceTable th, #brandTable th {
+        background: #f0f0f0;
+      }
+
+      input[type="number"] {
+        width: 60px;
+        text-align: center;
+      }
+      /* END price.css */
+    </style>
+  </head>
+  <body>
+    <div id="loginSection" class="login-page">
+      <div class="login-container" style="margin-left: 30%">
+        <h2>Đăng nhập Admin</h2>
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="username">Tên đăng nhập:</label>
+            <input type="text" id="username" name="username" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Mật khẩu:</label>
+            <input type="password" id="password" name="password" required />
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary" style="width: 100%">
+              Đăng nhập
+            </button>
+          </div>
+        </form>
+        <p id="error-message" class="error-message hidden"></p>
+      </div>
+    </div>
+
+    <div id="dashboardSection">
+      <div class="main-layout">
+        <div class="sidebar">
+          <h3>Admin Panel</h3>
+          <hr style="border-color: #495057" />
+          <a
+            href="javascript:void(0)"
+            onclick="showDashboardContent('overviewContent')"
+          >
+            Tổng quan
+          </a>
+          <a
+            href="javascript:void(0)"
+            onclick="toggleSubMenu('productSubMenu')"
+          >
+            Quản lý Sản phẩm ▼
+          </a>
+          <div id="productSubMenu" class="submenu">
+            <a
+              href="javascript:void(0)"
+              onclick="showDashboardContent('typeManagerContent')"
+            >
+              Quản lý Loại Sản phẩm
+            </a>
+            <a
+              href="javascript:void(0)"
+              onclick="showDashboardContent('productManagerContent')"
+            >
+              Quản lý Danh mục Sản phẩm
+            </a>
+            <a
+              href="javascript:void(0)"
+              onclick="showDashboardContent('importManagerContent')"
+            >
+              Quản lý Nhập sản phẩm
+            </a>
+            <a
+              href="javascript:void(0)"
+              onclick="showDashboardContent('inventoryManagerContent')"
+            >
+              Quản lý số lượng tồn
+            </a>
+          </div>
+          <a
+            href="javascript:void(0)"
+            onclick="showDashboardContent('manageOrdersContent')"
+          >
+            Quản lý Đơn hàng
+          </a>
+          <a
+            href="javascript:void(0)"
+            onclick="showDashboardContent('userManagerContent')"
+          >
+            Quản lý Tài khoản
+          </a>
+          <a
+            href="javascript:void(0)"
+            onclick="showDashboardContent('priceManageContent')"
+          >
+            Quản lý Giá Bán
+          </a>
+          <hr style="border-color: #495057" />
+          <a id="logout-button" class="logout">Đăng xuất</a>
+        </div>
+        <div class="content-area">
+          <div id="overviewContent" class="content-tab active">
+            <h1>Chào mừng, Admin!</h1>
+            <p>
+              Đây là trang tổng quan. Bạn có thể theo dõi các chỉ số quan trọng
+              tại đây.
+            </p>
+            <div class="stats-grid">
+              <div class="card">
+                <h3>Tổng Doanh thu (Tháng)</h3>
+                <p id="overviewRevenue">—</p>
+              </div>
+              <div class="card">
+                <h3>Đơn hàng mới</h3>
+                <p id="overviewNewOrders">—</p>
+              </div>
+              <div class="card">
+                <h3>Sản phẩm sắp hết hàng</h3>
+                <p id="overviewLowStock" style="color: #dc3545">—</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="typeManagerContent" class="content-tab">
+            <h1>Quản lý Loại Sản phẩm</h1>
+            <p>
+              Đây là nơi bạn Thêm, Sửa, Xóa các loại sản phẩm lớn (ví dụ:
+              iPhone, Samsung, Xiaomi).
+            </p>
+
+            <div
+              class="container"
+              style="max-width: 100%; box-shadow: none; padding: 20px 0"
+            >
+              <h2>Thêm/Sửa Loại Sản phẩm</h2>
+              <form id="typeForm">
+                <input type="hidden" id="typeId" name="typeId" value="" />
+
+                <div class="form-group">
+                  <label for="typeName">Tên Loại Sản phẩm:</label>
+                  <input
+                    type="text"
+                    id="typeName"
+                    name="typeName"
+                    required
+                    placeholder="Ví dụ: Điện thoại Apple, Samsung Galaxy..."
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="typeDescription">Mô tả (Tùy chọn):</label>
+                  <textarea
+                    id="typeDescription"
+                    name="typeDescription"
+                    rows="2"
+                  ></textarea>
+                </div>
+                <div class="form-group button-group">
+                  <button
+                    type="submit"
+                    id="saveTypeButton"
+                    class="btn btn-primary"
+                  >
+                    <span id="typeActionText">Thêm Loại</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="cancelTypeButton"
+                    class="btn btn-secondary"
+                    onclick="resetTypeForm()"
+                  >
+                    Hủy bỏ
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <hr style="margin: 40px 0" />
+
+            <h2>Danh sách Loại Sản phẩm</h2>
+
+            <table
+              id="typeListTable"
+              border="1"
+              cellpadding="10"
+              cellspacing="0"
+            >
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Tên Loại</th>
+                  <th>Mô tả</th>
+                  <th>Số lượng SP</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>C-001</td>
+                  <td>iPhone</td>
+                  <td>Các dòng sản phẩm điện thoại di động của Apple.</td>
+                  <td>5</td>
+                  <td>
+                    <button class="btn btn-sm btn-edit">Sửa</button>
+                    <button class="btn btn-sm btn-danger">Xóa/Ẩn</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>C-002</td>
+                  <td>Samsung</td>
+                  <td>Các dòng sản phẩm Galaxy S, Note, A series.</td>
+                  <td>8</td>
+                  <td>
+                    <button class="btn btn-sm btn-edit">Sửa</button>
+                    <button class="btn btn-sm btn-danger">Xóa/Ẩn</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p
+              id="no-types-message"
+              style="text-align: center; color: #6c757d; padding: 20px"
+              class="hidden"
+            >
+              Chưa có loại sản phẩm nào được lưu.
+            </p>
+          </div>
+
+          <div id="productManagerContent" class="content-tab">
+            <h1>Quản lý Danh mục Sản phẩm</h1>
+            <div
+              class="container"
+              style="max-width: 100%; box-shadow: none; padding: 0"
+            >
+              <h2>Thêm/Sửa Sản phẩm Điện thoại</h2>
+              <form id="productForm">
+                <div class="form-group">
+                  <label for="name">Tên Sản phẩm:</label>
+                  <input type="text" id="name" name="name" required />
+                </div>
+                <div class="form-group">
+                  <label for="brand">Thương hiệu:</label>
+                  <select id="brand" name="brand" required>
+                    <option value="">-- Chọn Thương hiệu --</option>
+                    <!-- Options populated dynamically -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="category">Loại Sản phẩm:</label>
+                  <select id="category" name="category" required>
+                    <option value="">-- Chọn Loại --</option>
+                    <!-- Options populated dynamically -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="price">Giá (VNĐ): <small style="color: #6c757d;">(Tùy chọn - sẽ được auto-tính từ phiếu nhập)</small></label>
+                  <input
+                    type="number"
+                    id="price"
+                    name="price"
+                    min="0"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="description">Mô tả:</label>
+                  <textarea
+                    id="description"
+                    name="description"
+                    rows="4"
+                  ></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="image">Hình ảnh sản phẩm:</label>
+                  <input type="file" id="image" name="image" accept="image/*" />
+                  <div id="imagePreview" class="image-preview">
+                    <img
+                      id="currentImage"
+                      style="display: none; max-width: 200px"
+                    />
+                  </div>
+                </div>
+
+                <!-- Thông số kỹ thuật -->
+                <div class="form-group">
+                  <label for="specs"
+                    >Thông số kỹ thuật (mỗi dòng một thông số):</label
+                  >
+                  <textarea
+                    id="specs"
+                    name="specs"
+                    rows="6"
+                    placeholder="Màn hình: OLED 6.7 inch&#10;Chip: A17 Pro&#10;RAM: 8GB&#10;Camera: 48MP + 12MP"
+                  ></textarea>
+                </div>
+
+                <!-- Colors Section -->
+                <div class="form-group">
+                  <label>Màu sắc:</label>
+                  <div id="colorsContainer">
+                    <div class="color-item">
+                      <input
+                        type="text"
+                        name="colorName"
+                        placeholder="Tên màu"
+                        required
+                      />
+                      <input
+                        type="file"
+                        name="colorThumbnail"
+                        accept="image/*"
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="btn btn-danger btn-sm remove-color"
+                      >
+                        Xóa
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    id="addColorBtn"
+                    class="btn btn-secondary btn-sm"
+                  >
+                    Thêm màu
+                  </button>
+                </div>
+
+                <!-- RAM/Storage Options -->
+                <div class="form-group">
+                  <label>Tùy chọn RAM/Bộ nhớ:</label>
+                  <div id="ramOptionsContainer">
+                    <div class="ram-option-item">
+                      <input
+                        type="text"
+                        name="ramOption"
+                        placeholder="VD: 8GB/256GB"
+                        required
+                      />
+                      <input
+                        type="number"
+                        name="ramPrice"
+                        placeholder="Giá"
+                        required
+                        min="0"
+                      />
+                      <button
+                        type="button"
+                        class="btn btn-danger btn-sm remove-ram-option"
+                      >
+                        Xóa
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    id="addRamOptionBtn"
+                    class="btn btn-secondary btn-sm"
+                  >
+                    Thêm tùy chọn
+                  </button>
+                </div>
+
+                <div class="form-group button-group">
+                  <button type="submit" id="saveButton" class="btn btn-primary">
+                    Lưu Sản phẩm
+                  </button>
+                  <button
+                    type="button"
+                    id="cancelButton"
+                    class="btn btn-secondary"
+                  >
+                    Hủy bỏ
+                  </button>
+                </div>
+              </form>
+              <p id="message" class="hidden"></p>
+            </div>
+
+            <hr style="margin: 40px 0" />
+            <h2>Danh sách Sản phẩm Đang bán</h2>
+
+            <table id="productListTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Tên Sản phẩm</th>
+                  <th>Thương hiệu</th>
+                  <th>Giá Bán</th>
+                  <th>Màu sắc</th>
+                  <th>RAM/Bộ nhớ</th>
+                  <th>Ảnh</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p
+              id="no-products-message"
+              style="text-align: center; color: #6c757d; padding: 20px"
+              class="hidden"
+            >
+              Chưa có sản phẩm nào được lưu.
+            </p>
+          </div>
+
+          <div id="importManagerContent" class="content-tab">
+            <h1>Quản lý Nhập sản phẩm</h1>
+            <div
+              class="container"
+              style="max-width: 100%; box-shadow: none; padding: 20px 30px"
+            >
+              <h2>Thêm Phiếu Nhập Hàng</h2>
+              <form id="importForm">
+                <div class="form-group">
+                  <label for="importDate">Ngày Nhập:</label>
+                  <input
+                    type="date"
+                    id="importDate"
+                    name="importDate"
+                    required
+                  />
+                </div>
+                <div id="importProducts">
+                  <div class="import-product-item">
+                    <h3>Sản phẩm #1</h3>
+                    <div class="form-group">
+                      <label>Sản phẩm:</label>
+                      <select class="product-select" required>
+                        <option value="">-- Chọn Sản phẩm --</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Số lượng:</label>
+                      <input
+                        type="number"
+                        class="quantity-input"
+                        required
+                        min="1"
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label>Giá nhập <small style="color: #6c757d;">(VNĐ/1 cái)</small>:</label>
+                      <input
+                        type="number"
+                        class="price-input"
+                        required
+                        min="0"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  id="addProductToImport"
+                  class="btn btn-secondary"
+                >
+                  Thêm Sản phẩm
+                </button>
+                <div class="form-group button-group">
+                  <button type="submit" class="btn btn-primary">
+                    Lưu Phiếu Nhập
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="resetImportForm()"
+                  >
+                    Hủy bỏ
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <hr style="margin: 40px 0" />
+            <h2>Danh sách Phiếu Nhập</h2>
+            <div class="search-bar">
+              <input type="date" id="searchStartDate" placeholder="Từ ngày" />
+              <input type="date" id="searchEndDate" placeholder="Đến ngày" />
+              <button onclick="searchImports()" class="btn btn-primary">
+                Tìm kiếm
+              </button>
+            </div>
+
+            <table id="importListTable">
+              <thead>
+                <tr>
+                  <th>Mã Phiếu</th>
+                  <th>Ngày Nhập</th>
+                  <th>Tổng Sản phẩm</th>
+                  <th>Tổng Giá trị</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div id="inventoryManagerContent" class="content-tab">
+            <h1>Quản lý Số lượng Tồn</h1>
+            <div
+              class="container"
+              style="max-width: 100%; box-shadow: none; padding: 0"
+            >
+              <div class="search-section">
+                <h2>Tra cứu Tồn kho</h2>
+                <div class="search-filters">
+                  <div class="form-group">
+                    <label for="searchProduct">Sản phẩm:</label>
+                    <select id="searchProduct">
+                      <option value="">-- Tất cả Sản phẩm --</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="searchType">Loại sản phẩm:</label>
+                    <select id="searchType">
+                      <option value="">-- Tất cả Loại --</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="searchDate">Thời điểm:</label>
+                    <input type="date" id="searchDate" />
+                  </div>
+                  <button onclick="searchInventory()" class="btn btn-primary">
+                    Tra cứu
+                  </button>
+                </div>
+              </div>
+
+              <hr style="margin: 40px 0" />
+              <h2>Danh sách Tồn kho</h2>
+              <div class="low-stock-warning">
+                <h3>Cảnh báo sắp hết hàng</h3>
+                <p>Các sản phẩm có số lượng dưới mức tối thiểu:</p>
+                <div id="lowStockList"></div>
+              </div>
+
+              <table id="inventoryTable">
+                <thead>
+                  <tr>
+                    <th>Mã SP</th>
+                    <th>Tên Sản phẩm</th>
+                    <th>Loại</th>
+                    <th>Tồn đầu</th>
+                    <th>Nhập vào</th>
+                    <th>Xuất ra</th>
+                    <th>Tồn cuối</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <!-- Manage Orders Content (merged from manage.html) -->
+          <div id="manageOrdersContent" class="content-tab">
+            <h1>Quản lý Đơn hàng</h1>
+            <div
+              class="container"
+              style="max-width: 100%; box-shadow: none; padding: 20px 0"
+            >
+              <label>
+                Từ ngày
+                <input type="date" id="fromDate" />
+                đến ngày
+                <input type="date" id="toDate" />
+              </label>
+              <button id="search"><i class="fa fa-search"></i> Lọc</button>
+              <select id="all">
+                <option value="">--Tất cả--</option>
+                <option value="Mới đặt">Mới đặt</option>
+                <option value="Đang xử lý">Đang xử lý</option>
+                <option value="Đang giao">Đang giao</option>
+                <option value="Đã giao">Đã giao</option>
+                <option value="Đã hủy">Đã hủy</option>
+              </select>
+              <table id="order">
+                <thead>
+                  <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày đặt</th>
+                    <th>Tình trạng</th>
+                    <th>Tổng tiền</th>
+                    <th>Chi tiết</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Order Detail Content (merged from Detail.html) -->
+          <div id="orderDetailContent" class="content-tab">
+            <div class="detail-box">
+              <h2>Chi tiết đơn hàng</h2>
+              <div id="orderInfo" class="order-info"></div>
+              <h3>Danh sách sản phẩm</h3>
+              <table id="productTable">
+                <thead>
+                  <tr>
+                    <th>Ảnh</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Số lượng</th>
+                    <th>Giá (đ)</th>
+                    <th>Thông tin chi tiết</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <button id="backBtn">⬅ Quay lại</button>
+            </div>
+          </div>
+
+          <div id="userManagerContent" class="content-tab">
+            <h1>Quản lý Tài khoản</h1>
+            <div class="container" style="max-width: 100%; box-shadow: none; padding: 20px 30px">
+              <h2>Danh sách Khách hàng</h2>
+              <table id="userListTable">
+                <thead>
+                  <tr>
+                    <th>Số điện thoại</th>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div id="priceManageContent" class="content-tab">
+            <h1>Quản lý giá bán</h1>
+            <div
+              class="container"
+              style="max-width: 100%; box-shadow: none; padding: 20px 30px"
+            >
+            <section class="summary">
+      <div>Tổng doanh thu: <span id="totalRevenue">0 đ</span></div>
+      <div>Tổng đơn hàng: <span id="totalOrders">0</span></div>
+      <div>Sản phẩm sắp hết hàng: <span id="lowStock">0</span></div>
+    </section>
+            <h2>Lợi nhuận theo loại sản phẩm</h2>
+            <table id="brandTable">
+          <thead>
+        <tr>
+          <th>Loại sản phẩm</th>
+          <th>% Lợi nhuận</th>
+          <th>Doanh thu (đ)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+            <h2>Lợi nhuận theo từng sản phẩm</h2>
+            <table id="priceProductTable">
+          <thead>
+        <tr>
+          <th>Tên sản phẩm</th>
+          <th>Loại</th>
+          <th>Giá vốn (đ)</th>
+          <th>% Lợi nhuận</th>
+          <th>Giá bán (đ)</th>
+          <th>Doanh thu (đ)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="actions">
+      <button id="saveAll">💾 Lưu tất cả</button>
+      <button id="backBtn">⬅ Quay lại</button>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import {
+        VALID_USERNAME,
+        VALID_PASSWORD,
+        MOCK_TOKEN,
+      } from "./assets/js/auth/config.js";
+      import { initializeData } from "./assets/js/products/data-manager.js";
+      import {
+        initializeProductManager,
+        editProduct,
+        handleDelete,
+      } from "./assets/js/products/product-manager.js";
+      import {
+        initializeTypeManager,
+        renderTypeList,
+        editType,
+        handleDeleteType,
+        resetTypeForm,
+      } from "./assets/js/products/type-manager.js";
+      import {
+        initializeImportManager,
+        editImport,
+        completeImport,
+        searchImports,
+        resetImportForm,
+      } from "./assets/js/products/import-manager.js";
+      import {
+        initializeInventoryManager,
+        searchInventory,
+      } from "./assets/js/products/inventory-manager.js";
+      import {
+        showOrderDetail 
+      } from "./pages/products/Detail.js";
+
+      // Biến để theo dõi trạng thái khởi tạo của manager
+      let isProductManagerInitialized = false;
+      let isTypeManagerInitialized = false;
+      let isImportManagerInitialized = false;
+      let isInventoryManagerInitialized = false;
+
+      // Khai báo các hàm quản lý tab
+      window.showDashboardContent = showDashboardContent;
+      window.toggleSubMenu = toggleSubMenu;
+      window.showDashboard = showDashboard;
+
+      // Expose Product Manager functions
+      window.editProduct = editProduct;
+      window.deleteProduct = handleDelete;
+
+      // Expose Type Manager functions
+      window.editType = editType;
+      window.handleDeleteType = handleDeleteType;
+      window.resetTypeForm = resetTypeForm;
+
+      // Expose Import Manager functions
+      window.editImport = editImport;
+      window.completeImport = completeImport;
+      window.searchImports = searchImports;
+      window.resetImportForm = resetImportForm;
+
+      // Expose Inventory Manager functions
+      window.searchInventory = searchInventory;
+
+      // Khởi tạo khi tải trang
+      document.addEventListener("DOMContentLoaded", function () {
+        checkAuthAndUpdateUI();
+        setupEventListeners();
+        showDashboardContent("overviewContent");
+      });
+
+async function showDashboardContent(contentId) {
+  const contents = document.querySelectorAll(".content-tab");
+  contents.forEach((content) => {
+    content.classList.remove("active");
+  });
+
+        // Hiện nội dung được chọn
+        const targetContent = document.getElementById(contentId);
+        if (targetContent) {
+          targetContent.classList.add("active");
+
+          // Khởi tạo dữ liệu chung
+          await initializeData();
+
+          // Khởi tạo Overview (tính toán chỉ số)
+          if (contentId === "overviewContent") {
+            try {
+              const m = await import("./assets/js/overview.js");
+              if (m && m.renderOverview) m.renderOverview();
+            } catch (err) {
+              console.error("Không thể tải module overview:", err);
+            }
+          }
+
+          // Khởi tạo Product Manager
+          if (contentId === "productManagerContent") {
+            if (!isProductManagerInitialized) {
+              initializeProductManager();
+              isProductManagerInitialized = true;
+            }
+            // Đảm bảo danh sách sản phẩm được tải lại (và dropdown được cập nhật)
+            import("./assets/js/products/product-manager.js").then((m) =>
+              m.renderProducts()
+            );
+          }
+
+          // Khởi tạo Manage Orders
+          if (contentId === "manageOrdersContent") {
+            // Use the module-based manage loader which reads orders and products via data-manager
+            await import("./pages/products/manage.js").then((m) => {
+              if (m && m.loadOrders) m.loadOrders();
+            });
+          }
+
+          // Khởi tạo Order Detail content - ensure back button works
+          if (contentId === "orderDetailContent") {
+            // back button will show manageOrdersContent
+            const backBtn = document.getElementById("backBtn");
+            if (backBtn)
+              backBtn.onclick = () =>
+                showDashboardContent("manageOrdersContent");
+          }
+
+          // Khởi tạo Type Manager
+          if (contentId === "typeManagerContent") {
+            if (!isTypeManagerInitialized) {
+              initializeTypeManager();
+              isTypeManagerInitialized = true;
+            }
+            // Luôn render lại danh sách loại khi vào tab
+            renderTypeList();
+          }
+
+          // Khởi tạo Import Manager
+          if (contentId === "importManagerContent") {
+            if (!isImportManagerInitialized) {
+              initializeImportManager();
+              isImportManagerInitialized = true;
+            }
+          }
+
+          // Khởi tạo Inventory Manager
+          if (contentId === "inventoryManagerContent") {
+            if (!isInventoryManagerInitialized) {
+              initializeInventoryManager();
+              isInventoryManagerInitialized = true;
+            }
+          }
+
+          // Khởi tạo User Manager
+          if (contentId === "userManagerContent") {
+            try {
+              const m = await import("./assets/js/users/user-manager.js");
+              if (m && m.initializeUserManager) m.initializeUserManager();
+            } catch (err) {
+              console.error("Không thể tải module user-manager:", err);
+            }
+          }
+
+          // Khởi tạo Price Manager
+          if (contentId === "priceManageContent") {
+            try {
+              const m = await import("./assets/js/products/price-manager.js");
+              if (m && m.initializePriceManager) m.initializePriceManager();
+            } catch (err) {
+              console.error("Không thể tải module price-manager:", err);
+            }
+          }
+        }
+      }
+
+      function toggleSubMenu(menuId) {
+        const subMenu = document.getElementById(menuId);
+        subMenu.classList.toggle("active");
+      }
+
+      // ... Giữ nguyên các hàm checkAuthAndUpdateUI, setupEventListeners, showLogin, showDashboard ...
+
+      function checkAuthAndUpdateUI() {
+        const token = localStorage.getItem("admin_token");
+        if (token) {
+          showDashboard();
+        } else {
+          showLogin();
+        }
+      }
+
+      function setupEventListeners() {
+        const loginForm = document.getElementById("adminLoginForm");
+        const errorMessage = document.getElementById("error-message");
+
+        if (loginForm) {
+          loginForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+              localStorage.setItem("admin_token", MOCK_TOKEN);
+              showDashboard();
+              loginForm.reset();
+              errorMessage && errorMessage.classList.add("hidden");
+              showDashboardContent("overviewContent");
+            } else {
+              if (errorMessage) {
+                errorMessage.textContent =
+                  "Tên đăng nhập hoặc mật khẩu không đúng. Vui lòng thử lại.";
+                errorMessage.classList.remove("hidden");
+              }
+            }
+          });
+        }
+
+        const logoutButton = document.getElementById("logout-button");
+        if (logoutButton) {
+          logoutButton.addEventListener("click", function () {
+            if (confirm("Bạn có chắc chắn muốn đăng xuất?")) {
+              localStorage.removeItem("admin_token");
+              showLogin();
+            }
+          });
+        }
+      }
+
+      function showLogin() {
+        const loginSection = document.getElementById("loginSection");
+        const dashboardSection = document.getElementById("dashboardSection");
+        if (loginSection) loginSection.classList.add("active");
+        if (dashboardSection) dashboardSection.classList.remove("active");
+        document.title = "Đăng nhập Admin";
+      }
+
+      function showDashboard() {
+        const loginSection = document.getElementById("loginSection");
+        const dashboardSection = document.getElementById("dashboardSection");
+        if (dashboardSection) dashboardSection.classList.add("active");
+        if (loginSection) loginSection.classList.remove("active");
+        document.title = "Dashboard Admin";
+      }
+
+    </script>
+  </body>
+</html>

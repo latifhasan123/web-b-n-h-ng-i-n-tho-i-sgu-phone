@@ -1,0 +1,42 @@
+body{
+    background-color: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding-top: 50px;
+}
+
+.container {
+  padding: 20px 30px;
+  border-radius:12px;
+  width: 500px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  color: black;
+  margin-bottom: 12px;
+  font-size: 17px;
+}
+
+ input{
+  margin-bottom: 15px;
+}
+
+table {
+  margin-top: 10px;
+  width: 69vh;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+}
+
+th {
+  background: #f0f0f0;
+}

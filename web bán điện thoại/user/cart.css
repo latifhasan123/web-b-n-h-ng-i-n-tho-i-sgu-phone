@@ -1,0 +1,1201 @@
+/* --- FIX LỖI FOOTER BỊ TRÔI LÊN --- */
+#cart-view, #checkout-view {
+    flex-direction: column;
+    flex-grow: 1; /* <-- Dòng bạn vừa hỏi */
+}
+
+/* --- (Phần code còn lại của cart.css) --- */
+.cart-page-container {
+    max-width: 90%;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;  
+}
+
+/* --- Cart Page --- */
+.cart-items-container {
+    flex: 1;
+}
+
+
+
+.cart-list, .cart-summary {
+    background: var(--white-color);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--light-bg);
+    margin-bottom: 10px;
+}
+.select-all-label {
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+}
+.select-all-label input {
+    margin-right: 5px;
+    transform: scale(1.2);
+}
+.cart-item {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px dashed #e0e0e0;
+}
+.cart-item-checkbox {
+    transform: scale(1.5);
+    margin: 0 15px 0 5px; /* Thêm khoảng cách */
+    cursor: pointer;
+}
+.cart-item-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.cart-item-info img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 5px;
+    border: 1px solid var(--light-bg);
+}
+.cart-item-variant {
+    font-size: 0.9em;
+    color: var(--secondary-color);
+    margin: 2px 0;
+}
+.review-item small {
+    font-size: 0.9em;
+    color: var(--secondary-color);
+}
+
+.cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.quantity-control button {
+    background: var(--light-bg);
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.quantity-control input {
+    width: 30px;
+    text-align: center;
+    border: 1px solid #ccc;
+    padding: 5px 0;
+}
+.remove-btn {
+    background: #dc3545;
+    color: var(--white-color);
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.cart-actions-footer {
+    background: var(--white-color);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky; /* Giữ nó ở dưới đáy khi cuộn */
+    bottom: 0;
+}
+.cart-footer-summary {
+    text-align: left;
+}
+.cart-footer-summary p {
+    margin: 0;
+    font-size: 1.1em;
+}
+.cart-footer-summary .summary-total {
+    font-size: 1.6em;
+    font-weight: bold;
+    color: var(--price-color);
+}
+/* Sửa lại nút thanh toán để nó không chiếm 100% */
+.cart-actions-footer .checkout-btn {
+    width: auto; 
+    font-size: 1.1em;
+}
+.checkout-btn {
+    background: var(--primary-color);
+    color: var(--white-color);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.1em;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+.subtotal-price {
+    font-weight: bold;
+    color: var(--price-color);
+    min-width: 120px;
+    text-align: right;
+}
+
+.cart-summary {
+    text-align: center;
+}
+
+.cart-summary h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+.summary-total {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--price-color);
+    margin: 10px 0 20px;
+}
+.checkout-section {
+    background: var(--white-color);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    margin-bottom: 15px;
+}
+.checkout-section h2 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--light-bg);
+    padding-bottom: 8px;
+    margin-top: 0;
+    font-size: 1.3em;
+    margin-bottom: 0px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.form-group input, .form-group select, #new-address-fields input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+#new-address-fields input {
+    margin-top: 8px;
+}
+
+.payment-options .radio-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border: 1px solid var(--light-bg);
+    border-radius: 5px;
+    margin-bottom: 5px;
+    background: #fcfcfc;
+}
+
+.payment-options input[type="radio"] {
+    transform: scale(1.2);
+}
+
+/* Order Review */
+.order-review-summary {
+    background: #fff3f3; /* Nền nhẹ nhàng cho phần review */
+}
+
+.order-review-summary h2 {
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.order-review .review-item {
+    align-items: center;
+    gap: 10px;
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 1em;
+}
+.review-item-info {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Khoảng cách giữa ảnh và chữ */
+    flex: 1; /* Chiếm phần lớn không gian bên trái */
+}
+
+/* 2. Ảnh thumbnail */
+.review-item-img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    background: var(--white-color);
+    flex-shrink: 0; /* Không bị co lại */
+}
+
+/* 3. Khung chữ (Tên + tùy chọn) */
+.review-item-text {
+    font-size: 0.95em;
+    line-height: 1.4;
+    color: var(--text-color);
+}
+
+/* 4. Giá tiền (bên phải) */
+.review-item-price {
+    font-weight: bold;
+    color: var(--text-color);
+    text-align: right;
+    min-width: 100px; /* Giữ cột giá ổn định */
+}
+
+.order-review .review-item-total {
+    border-top: 2px solid var(--primary-color);
+    border-bottom: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 1.1em;
+}
+
+.finish-btn {
+    margin-top: 15px;
+}
+.order-confirmation {
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+    text-align: left; /* Đảm bảo căn trái */
+}
+
+/* 2. HỘP 1: Tiêu đề chung (Đặt hàng thành công) */
+.confirmation-header {
+    background: var(--white-color);
+    padding: 20px 30px;
+    border-radius: 8px; /* Bo góc */
+    box-shadow: 0 4px 12px var(--shadow-color); /* Đổ bóng */
+    margin-bottom: 20px; /* Khoảng cách */
+    text-align: center;
+}
+.confirmation-header h3 {
+    color: var(--success-color);
+    font-size: 1.8em;
+    margin: 0 0 5px 0;
+}
+.confirmation-header p {
+    color: var(--secondary-color);
+    font-size: 1.1em;
+    margin: 0;
+}
+
+/* 3. Bố cục (BẮT BUỘC LÀ 1 CỘT) */
+.confirmation-layout {
+    display: block; /* Ép thành 1 cột */
+}
+
+/* 4. Cột trái (bây giờ là 100% width) */
+.confirmation-main {
+    width: 100%;
+}
+
+/* 5. CÁC HỘP THÔNG TIN (bo góc, đổ bóng) */
+.conf-section {
+    background: var(--white-color);
+    padding: 20px 25px;
+    border-radius: 8px; /* Bo góc */
+    box-shadow: 0 4px 12px var(--shadow-color); /* Đổ bóng */
+    margin-bottom: 20px; /* Khoảng cách */
+}
+.conf-section h4 {
+    color: var(--primary-color);
+    font-size: 1.2em;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.conf-section p {
+    font-size: 1.05em;
+    color: #333;
+    margin: 5px 0;
+    line-height: 1.6;
+}
+/* Sửa nút "Tiếp tục mua sắm" */
+.confirmation-main .back-btn {
+    background: var(--primary-color);
+    display: inline-block;
+    width: auto;
+}
+.confirmation-main .back-btn:hover {
+    background: #b30014;
+}
+
+/* 6. Cột phải (bây giờ cũng là 100% width, nằm bên dưới) */
+.confirmation-sidebar {
+    width: 100%;
+    /* Bỏ 'position: sticky' */
+}
+.confirmation-sidebar .summary-box {
+    padding-bottom: 10px;
+}
+
+/* 7. Danh sách sản phẩm (bên trong .conf-section) */
+.order-details-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+.order-details-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center; /* Thêm dòng này */
+    gap: 10px; /* Sửa dòng này (thay cho justify-content) */
+}
+.order-details-list li:last-child {
+    border-bottom: none;
+}
+
+/* 8. Tổng tiền (bên trong .conf-section) */
+.final-total-box {
+    border-top: 2px solid var(--light-bg);
+    margin-top: 15px;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.final-total-box span:first-child {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #333;
+}
+.final-total {
+    color: var(--primary-color);
+    font-size: 1.6em;
+    font-weight: bold;
+}
+
+/* Bỏ responsive vì đã là 1 cột */
+
+/* 7. Responsive */
+@media (max-width: 900px) {
+    .confirmation-layout {
+        flex-direction: column;
+    }
+    .confirmation-sidebar {
+        position: static;
+        width: 100%;
+        flex: auto;
+    }
+    .cart-page-container, .checkout-page-container {
+        flex-direction: column;
+    }
+    .cart-summary-container {
+        position: static;
+        width: 100%;
+    }
+    .cart-controls {
+        flex-wrap: wrap;    
+        justify-content: flex-end;
+    }
+    .subtotal-price {
+        order: -1;
+    }
+}
+    /* --- CSS CHO MODAL CHỈNH SỬA --- */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+.modal-overlay.hidden {
+  display: none;
+}
+.edit-modal-box {
+  background: var(--white-color);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+.edit-modal-box h3 {
+  margin-top: 0;
+  color: var(--primary-color);
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+.edit-modal-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 25px;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+.edit-modal-actions button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.modal-btn-cancel {
+  background: #f0f0f0;
+  color: #333;
+}
+.modal-btn-save {
+  background: var(--success-color);
+  color: var(--white-color);
+}
+
+/* Tái sử dụng style từ style.css (đã được load trong cart.html) */
+#edit-modal-content .option-group {
+  margin-top: 15px;
+  
+}
+#edit-modal-content .option-group p b {
+  font-size: 1.1em;
+  color: var(--text-color);
+  text-align: center;
+}
+/* Nút Sửa trong giỏ hàng */
+.edit-btn {
+    background: #007bff;
+    color: var(--white-color);
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em; /* Thêm vào */
+}
+.edit-btn:hover {
+    background: #0056b3;
+}
+/* --- BỐ CỤC 2 CỘT CHO TRANG THANH TOÁN --- */
+
+/* 1. Sửa lại container chính: cho nó chiếm 100% */
+.checkout-page-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0 30px; /* Giữ lại một chút lề 2 bên */
+    box-sizing: border-box; /* Quan trọng */
+}
+
+
+/* 3. Cột trái (chính) */
+.checkout-column-main {
+    flex: 1; /* <-- Sửa từ 2 thành 1 (Để chia đều 50%) */
+    padding-right: 15px; /* Thêm lề cho thanh cuộn */
+}
+
+/* 4. Cột phải (sidebar) */
+.checkout-column-sidebar {
+    flex: 1; /* <-- Đã là 1 (Để chia đều 50%) */
+    padding-right: 15px; /* Thêm lề cho thanh cuộn */
+    
+    /* Bỏ "dính" (sticky) để làm layout cố định */
+    position: static; 
+    display: flex;
+    flex-direction: column;
+    min-height: 0
+}
+
+/* 5. Nút Hoàn tất */
+.finish-btn {
+    margin-top: 20px;
+    width: 100%; 
+}
+/* --- TẠO KHUNG LỚN BAO 3 MỤC --- */
+
+/* 1. Biến FORM thành cái khung lớn (màu trắng) */
+#checkout-form {
+    background: var(--white-color);
+    border-radius: 10px;
+    box-shadow: 0 6px 15px var(--shadow-color);
+    
+    /* Điều chỉnh lại padding và chiều cao */
+    padding: 30px; /* Thêm đệm 30px xung quanh 2 cột */
+    max-width: 1200px;
+    margin: 20px auto 30px auto;
+    
+    /* (100px header + 20px margin-top + 20px lề dưới = 140px) */
+    height: calc(100vh - 100px);
+    box-sizing: border-box; /* (Giữ nguyên nếu có) */
+    
+    /* === THÊM 2 DÒNG NÀY ĐỂ GHI ĐÈ LÊN QUY TẮC CŨ === */
+    display: flex; /* (Bắt buộc phải có) */
+    gap: 30px;     /* (Bắt buộc phải có) */
+}
+
+/* 2. Sửa lại các box con bên trong (để nổi bật) */
+.checkout-section {
+    background: var(--light-bg); /* Đổi nền thành xám nhạt */
+    box-shadow: none; /* Bỏ shadow của box con */
+    border: 1px solid #e0e0e0; /* Thêm viền mỏng */
+}
+
+/* 3. Giữ lại nền hồng cho box "Sản phẩm" */
+.checkout-section.order-review-summary {
+    background: #fff3f3; /* Giữ nền hồng */
+    border: 1px solid #fbe0e0; /* Đổi viền hồng nhạt */
+}
+
+
+/* CHỈ áp dụng flex cho box "Sản phẩm" ở trang CHECKOUT (Không ảnh hưởng trang Xác nhận) */
+#checkout-form:not(.confirmation-page) .checkout-section.order-review-summary {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+/* --- CSS CHO MÃ QR THANH TOÁN --- */
+
+/* 1. Div cha (dùng để ẩn/hiện và căn giữa) */
+.qr-code-container {
+    display: none; /* Ẩn mặc định (Giữ nguyên) */
+    margin-top: 15px;
+    
+    gap: 20px; /* Khoảng cách giữa QR và Text */
+    align-items: stretch;
+    
+    /* Bỏ style căn giữa cũ */
+    text-align: left; 
+    border-top: none; /* Bỏ viền cũ */
+    padding-top: 0; 
+}
+.bank-info-text {
+    flex: 1; /* Tự động lấp đầy phần còn lại */
+    
+    /* Style khung (Giống khung QR) */
+    background: var(--light-bg);
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 0.95em;
+    box-sizing: border-box;
+}
+
+/* 2. KHUNG NHỎ (mới) bao quanh ảnh */
+.qr-image-frame {
+    flex-basis: 200px; /* SỬA 1: Để cố định chiều rộng */
+    flex-shrink: 0;   /* SỬA 2: Để không bị co lại */
+    padding: 15px; 
+    background: var(--light-bg); 
+    border: 1px solid #e0e0e0; 
+    border-radius: 10px; 
+    
+    /* (Dòng max-width và width đã bị xóa) */
+    box-sizing: border-box;
+    
+}
+
+/* 3. Ảnh QR (nằm trong khung nhỏ) */
+.qr-code-container img {
+    width: 100%; /* Lấp đầy khung nhỏ */
+    height: auto;
+    display: block; /* Bỏ khoảng trắng thừa */
+    border-radius: 8px; /* Bo góc nhẹ cho tấm ảnh */
+    border: none; /* Bỏ viền cũ của ảnh */
+}
+
+/* 4. Chữ (nằm ngoài khung) */
+.qr-image-frame p {
+    font-size: 0.9em;
+    color: var(--text-color);
+    font-weight: 600;
+    margin-top: 10px; /* Khoảng cách từ chữ đến khung */
+    margin-bottom: 0;
+    text-align: center; 
+}
+/* --- NÉN KHỐI SẢN PHẨM NGẮN LẠI --- */
+
+/* 1. Giảm đệm trên/dưới của chính cái khung */
+.checkout-section.order-review-summary {
+    padding-top: 10px;    /* Giá trị cũ là 15px */
+    padding-bottom: 10px; /* Giá trị cũ là 15px */
+}
+
+/* 2. Giảm đệm của từng món hàng */
+.checkout-section.order-review-summary .review-item {
+    padding: 5px 0; /* Giá trị cũ là 8px 0 */
+}
+
+/* 3. Giảm đệm của dòng "Tổng cộng" */
+.checkout-section.order-review-summary .review-item-total {
+    margin-top: 8px;  /* Giá trị cũ là 10px */
+    padding-top: 8px; /* Giá trị cũ là 10px */
+}
+
+/* 4. Giảm khoảng cách của nút "Hoàn tất" (ghi đè lên các rule cũ) */
+.checkout-section.order-review-summary .finish-btn {
+    margin-top: 10px !important; /* Giá trị cũ là 15px hoặc 20px */
+}
+
+/* Style cho các dòng chữ trong .bank-info-text */
+.bank-info-text .bank-info-divider {
+    text-align: center; /* Canh giữa chữ "Hoặc chuyển khoản..." */
+    font-size: 0.9em;
+    color: var(--secondary-color);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-weight: 600;
+    display: block;
+}
+
+.bank-info-text p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    flex-wrap: wrap; 
+    margin: 8px 0;
+}
+
+.bank-info-text p strong {
+    color: #333;
+    margin-right: 10px; 
+}
+
+.bank-info-text p span {
+    font-weight: bold;
+    color: var(--text-color);
+    text-align: right; 
+    flex: 1; 
+}
+
+/* Style cho dòng "Nội dung (quan trọng)" */
+.bank-info-text .bank-info-note {
+    display: block; 
+    text-align: left; 
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #ccc;
+}
+
+.bank-info-text .bank-info-note strong,
+.bank-info-text .bank-info-note span {
+    color: var(--price-color);
+    font-weight: 600;
+}
+
+.bank-info-text .bank-info-note span {
+    text-align: left;
+    margin-top: 4px;
+}
+/* Style cho nút Xác nhận Xóa (màu đỏ) */
+.modal-btn-danger {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  background: #dc3545; /* Màu đỏ (giống nút Xóa) */
+  color: var(--white-color);
+  transition: background-color 0.3s;
+}
+.modal-btn-danger:hover {
+  background: #c82333; /* Đỏ đậm hơn */
+}
+/* Dán vào CUỐI tệp cart.css */
+
+/* --- CSS CHO GIỎ HÀNG RỖNG (CANH GIỮA) --- */
+
+/* 1. Thay đổi layout của container chính KHI rỗng */
+.cart-page-container.cart-is-empty {
+    /* Ghi đè layout flex-start */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Canh giữa theo chiều dọc */
+    align-items: center;     /* Canh giữa theo chiều ngang */
+    
+    /* Ghi đè margin và max-width */
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    
+    /* Quan trọng: Cho nó lấp đầy không gian còn lại */
+    flex-grow: 1; 
+}
+
+/* 2. Biến .cart-list (nơi chứa tin nhắn) thành cái hộp trắng */
+.cart-page-container.cart-is-empty .cart-list {
+    
+    background: none;
+    box-shadow: none;
+    padding: 200px;
+    border-radius: 0;
+    
+    /* Giữ lại canh giữa cho chữ bên trong */
+    text-align: center;
+}
+
+/* 3. Style cho nội dung bên trong */
+.cart-empty-state h3 {
+    color: var(--text-color);
+    font-size: 1.4em;   
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.cart-empty-state p {
+    font-size: 1.1em;
+    color: var(--secondary-color);
+    margin: 0;
+}
+
+.cart-empty-state a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+.cart-empty-state a:hover {
+    text-decoration: underline;
+}
+/* Dán vào CUỐI tệp cart.css */
+
+/* Ẩn header và footer của list KHI giỏ hàng trống */
+.cart-page-container.cart-is-empty .cart-header,
+.cart-page-container.cart-is-empty .cart-actions-footer {
+    display: none;
+}
+/* Thêm mới vào CUỐI tệp cart.css */
+
+/* 1. Canh giữa container chính của trang "Đơn hàng đã đặt" */
+.confirmation-container {
+    max-width: 1200px;
+    margin: 20px auto 30px auto;
+    padding: 0 30px; 
+    box-sizing: border-box;
+    flex:none;
+}
+
+/* 2. Đẩy nút "Tiếp tục" xuống đáy cột trái (để lấp đầy khung) */
+.confirmation-page .checkout-column-main {
+    display: flex;
+    flex-direction: column;
+}
+.confirmation-page .checkout-column-main .back-btn {
+    background: var(--secondary-color); /* Nút màu xám */
+}
+.confirmation-page .checkout-column-main .back-btn:hover {
+    background: #5a6268;
+}
+
+/* 3. Style cho ảnh sản phẩm trong danh sách (giống trang checkout) */
+.order-details-list .review-item-info {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    flex: 1; 
+}
+.order-details-list .review-item-img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    background: var(--white-color);
+    flex-shrink: 0; 
+}
+.order-details-list .review-item-text {
+    font-size: 0.95em;
+    line-height: 1.4;
+    color: var(--text-color);
+}
+.order-details-list .review-item-price {
+    font-weight: bold;
+    color: var(--text-color);
+    text-align: right;
+    min-width: 100px; 
+}
+/* Thêm mới vào CUỐI tệp cart.css */
+
+/* 1. Canh giữa container chính của trang "Đơn hàng đã đặt" */
+.confirmation-container {
+    max-width: 1200px;
+    margin: 20px auto 30px auto;
+    padding: 0 30px; 
+    box-sizing: border-box;
+    flex:none;
+}
+
+/* 2. Đẩy nút "Tiếp tục" xuống đáy cột trái (để lấp đầy khung) */
+.confirmation-page .checkout-column-main {
+    display: flex;
+    flex-direction: column;
+}
+.confirmation-page .checkout-column-main .back-btn {
+
+    background: var(--secondary-color); /* Nút màu xám */
+
+}
+.confirmation-page .checkout-column-main .back-btn:hover {
+    background: #5a6268;
+}
+
+/* 3. Style cho ảnh sản phẩm (GHI ĐÈ lên rule cũ nếu có) */
+.order-details-list .review-item-info {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    flex: 1; 
+}
+.order-details-list .review-item-img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    background: var(--white-color);
+    flex-shrink: 0; 
+}
+.order-details-list .review-item-text {
+    font-size: 0.95em;
+    line-height: 1.4;
+    color: var(--text-color);
+}
+.order-details-list .review-item-price {
+    font-weight: bold;
+    color: var(--text-color);
+    text-align: right;
+    min-width: 100px; 
+}
+/* Thêm mới vào CUỐI tệp cart.css */
+
+/* 1. Style cho tiêu đề "ĐƠN HÀNG ĐÃ ĐẶT" (Không có khung) */
+.confirmation-title-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* 2. Style cho gạch ngang (HR) */
+hr.conf-hr {
+    border: none;
+    border-top: 1px dashed #f5c6cb; /* Màu hồng nhạt */
+    margin: 10px 0 15px 0;
+}
+/* Thêm mới vào CUỐI tệp cart.css */
+
+/* --- CSS CHO SẢN PHẨM CUỘN (CHECKOUT) --- */
+#review-item-list {
+  /* Chiều cao tối đa (bạn có thể sửa 300px thành số khác) */
+  max-height: 300px;
+  
+  /* Tự động hiện thanh cuộn khi cần */
+  overflow-y: auto;
+  
+  /* Thêm lề phải một chút để thanh cuộn không che nội dung */
+  padding-right: 10px;
+}
+/* === DÁN VÀO CUỐI TỆP cart.css === */
+
+/* Bắt buộc list sản phẩm phải co lại */
+#review-item-list {
+    flex-shrink: 1;
+}
+
+/* Bắt buộc tổng tiền và nút hoàn tất KHÔNG được co */
+#review-total-container,
+.checkout-section.order-review-summary .finish-btn {
+    flex-shrink: 0;
+}
+
+/* Thêm cho #order-review để tối ưu hóa */
+#order-review {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+/* === DÁN VÀO CUỐI TỆP cart.css === */
+
+/* SỬA LỖI CUỘN TRÊN TRANG "XÁC NHẬN ĐƠN HÀNG" */
+
+/* 1. Biến hộp "Sản phẩm" thành cột flex */
+.confirmation-page .summary-box {
+    display: flex;
+    flex-direction: column;
+    flex: 1;      /* Cho nó lấp đầy phần trống của cột phải */
+    min-height: 0; /* Rất quan trọng: cho phép nó co lại */
+}
+
+/* 2. Bắt buộc list sản phẩm phải co lại và cuộn */
+.confirmation-page .summary-box .order-details-list {
+   flex-grow: 1;   /* THÊM: Ra lệnh cho nó lấp đầy không gian */
+    flex-shrink: 1; /* Giữ: Để nó co lại khi cần */
+    min-height: 0;  /* THÊM: Rất quan trọng để nó tuân thủ flex */
+}
+
+/* 3. Bắt buộc hộp "Tổng tiền" không được co */
+.confirmation-page .summary-box .final-total-box {
+    flex-shrink: 0;
+}
+/* === DÁN VÀO CUỐI TỆP cart.css === */
+
+/* 2. Style cho nút "Hủy đơn" (màu đỏ) */
+.cancel-order-btn {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    transition: background-color 0.3s;
+}
+.cancel-order-btn:hover {
+    background-color: #b30014; /* Màu đỏ đậm hơn */
+}
+/* Dán vào cuối tệp cart.css */
+.confirmation-page .checkout-column-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+/* === CSS CHO HÀNG NÚT NGAY HÀNG (TRANG XÁC NHẬN) === */
+
+/* 1. Biến form thành CỘT (chứa 2 HÀNG) */
+#checkout-form.confirmation-page {
+    display: flex;
+    flex-direction: column; /* Hàng 1: Cột, Hàng 2: Nút */
+    gap: 10px;
+    height: 625px; /* Để nó tự co giãn theo nội dung */
+    flex-grow: 0;
+}
+
+/* 2. Hàng bọc 2 cột (mới) */
+.confirmation-columns-wrapper {
+    display: flex;
+    gap: 30px; /* Giống gap cũ của form */
+    flex: 1;
+    min-height: 0;
+}
+
+/* 3. Hàng mới cho 2 nút (nằm ở dưới) */
+.confirmation-button-container-bottom {
+    display: flex;
+   justify-content: space-between; /* <-- Giữ lại để tách 2 bên */
+    align-items: center; /* <-- SỬA: Ép 2 nút cao bằng nhau */
+    gap: 15px; /* Thêm khoảng cách nếu muốn (tùy chọn) */
+    margin-top: auto; 
+    
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+/* 4. Đặt lại style cho 2 nút (đã bị xóa ở trên) */
+.confirmation-page .back-btn,
+.confirmation-page .cancel-order-btn {  
+    width: auto; /* Không full-width */
+    margin-top: 0; /* Xóa margin-top: auto cũ */
+    padding: 10px 30px; /* Cho nút to đẹp hơn */
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* 5. Giữ màu cho nút back (nút "Hủy" đã có) */
+.confirmation-page .back-btn {
+    background: var(--secondary-color);
+    margin-top: 20px;
+}
+.confirmation-page .back-btn:hover {
+    background: #5a6268;
+}
+/* === DÁN VÀO CUỐI TỆP cart.css === */
+
+/* Sửa lỗi "cách nhau" và căn chỉnh chữ trong khung hồng (Trang xác nhận) */
+.confirmation-page .checkout-section.order-review-summary p {
+    margin: 10px 0; /* Giảm lề trên/dưới (mặc định là 16px) */
+    font-size: 1em;
+    line-height: 1.4;
+    display: flex; /* Thêm flex để căn chỉnh */
+}
+
+.confirmation-page .checkout-section.order-review-summary p strong {
+    display: inline-block;
+    min-width: 100px; /* Cho các label (Họ tên, SĐT) rộng bằng nhau */
+    color: #555;
+    margin-right: 5px; /* Khoảng cách giữa label và nội dung */
+}
+/* =================================================== */
+/* === CSS MỚI: GIAO DIỆN LỊCH SỬ ĐƠN HÀNG (CARD) === */
+/* =================================================== */
+
+/* 1. Container chính */
+#order-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Khoảng cách giữa các đơn hàng */
+}
+
+/* 2. Khung Card cho mỗi đơn hàng */
+.order-card {
+    background: var(--white-color);
+    border: 1px solid #e0eeef; /* Viền xanh nhẹ nhàng */
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Bóng nhẹ */
+    padding: 20px;
+    transition: box-shadow 0.3s;
+}
+
+.order-card:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. Phần Header (Mã đơn và Ngày đặt) */
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+.order-id {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 1.1em;
+}
+.order-date {
+    font-size: 0.9em;
+    color: var(--secondary-color);
+}
+
+/* 4. Trạng thái */
+.order-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.85em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.order-status.dang-xu-ly {
+    background-color: #fff3cd; /* Vàng nhạt */
+    color: #856404; /* Vàng đậm */
+}
+/* Bạn có thể thêm các trạng thái khác nếu cần (ví dụ: đã-giao, đã-hủy) */
+/* .order-status.da-giao { ... } */
+
+/* 5. Phần Body (Chi tiết sản phẩm) */
+.order-body {
+    border-top: 1px dashed #e9ecef;
+    padding-top: 15px;
+    margin-bottom: 15px;
+}
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f8f9fa;
+}
+.history-item:last-child {
+    border-bottom: none;
+}
+.history-item-img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+.history-item-details {
+    flex: 1;
+    font-size: 0.95em;
+}
+.history-item-details strong {
+    display: block;
+    color: var(--text-color);
+}
+.history-item-details small {
+    color: var(--secondary-color);
+    font-size: 0.85em;
+}
+
+/* 6. Phần Footer (Tổng tiền và nút Xem chi tiết) */
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+}
+.order-total {
+    font-size: 1.1em;
+    color: #555;
+}
+.order-footer .view-detail-btn {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+.order-footer .view-detail-btn:hover {
+    background-color: #b30014;
+}
+/* === CSS MỚI: CỐ ĐỊNH KÍCH THƯỚC KHUNG CUỘN === */
+
+/* 1. Đặt chiều cao cố định cho khung trắng lớn (#order-history-list) */
+#order-history-list {
+    /* Đảm bảo nó là một khối có thể cuộn */
+    display: block; 
+    
+    /* Chiều cao tối đa cố định (Bạn có thể điều chỉnh 500px theo ý muốn) */
+    max-height: 400px; 
+    
+    /* Bắt buộc nội dung cuộn khi tràn */
+    overflow-y: auto; 
+    
+    /* Thêm padding 2 bên để thanh cuộn không che nội dung */
+    padding-right: 15px; 
+    padding-left: 15px; 
+    
+    /* Ghi đè lại gap 20px đã định nghĩa trước đó */
+    gap: 0;
+}
+
+/* 2. Điều chỉnh lại margin của Card để tạo khoảng cách */
+.order-card {
+    /* Thêm margin-bottom để tạo khoảng cách giữa các đơn hàng */
+    margin-bottom: 20px; 
+}
+.order-card:last-child {
+    /* Xóa margin ở đơn hàng cuối cùng (hoặc để 0) */
+    margin-bottom: 0; 
+}

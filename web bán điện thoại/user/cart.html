@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Giỏ hàng & Thanh toán</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+  <div id="cart-view">
+    <header class="main-header">
+      <div class="logo">🛒 <span>Giỏ hàng</span></div>
+      <a href="index.html" class="cart-btn">← Quay lại mua sắm</a>
+    </header>
+
+    <main class="cart-page-container">
+      <div class="cart-items-container">
+    
+        <div class="cart-header">
+          <h2>Sản phẩm trong giỏ</h2>
+          <label class="select-all-label">
+            <input type="checkbox" id="select-all-checkbox" checked> Chọn tất cả
+          </label>
+        </div>
+    
+        <div id="cart-list" class="cart-list">
+        </div>
+    
+        <div id="cart-actions-footer" class="cart-actions-footer">
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <div id="checkout-view" style="display: none;">
+    <header class="main-header">
+      <div class="logo">💳 <span>Xác nhận đơn hàng</span></div>
+      <a href="#" onclick="showCartView()" class="cart-btn">← Quay lại Giỏ hàng</a>
+    </header>
+
+    <main class="checkout-page-container" style="flex-direction: column;">
+      <div id="checkout-content">
+        <form id="checkout-form" onsubmit="event.preventDefault(); finishOrder();">
+          <div class="checkout-column-main">
+            <div class="checkout-section">
+                <h2>1. Thông tin giao hàng</h2>
+                <div class="form-group">
+                    <label for="fullName">Họ và tên người nhận (*)</label>
+                    <input type="text" id="fullName" placeholder="Nhập họ và tên" required
+                      oninvalid="this.setCustomValidity('Vui lòng điền thông tin')"
+                      oninput="this.setCustomValidity('')">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Số điện thoại (*)</label>
+                    <input type="number" id="phone" placeholder="Nhập số điện thoại" required
+                      oninvalid="this.setCustomValidity('Vui lòng điền thông tin')"
+                      oninput="this.setCustomValidity('')">
+                </div>
+                
+                <div class="form-group">
+                    <label for="addressType">Địa chỉ nhận hàng (*)</label>
+                    <select id="addressType" onchange="toggleNewAddress()" required>
+                        <option value="default">Địa chỉ đã lưu trong tài khoản</option>
+                        <option value="new">Nhập địa chỉ giao hàng mới</option>
+                    </select>
+                </div>
+
+                <div id="new-address-fields" style="display: none;">
+                    <input type="text" id="street" placeholder="Số nhà, tên đường (*)" 
+                      oninvalid="this.setCustomValidity('Vui lòng điền thông tin')"
+                      oninput="this.setCustomValidity('')">
+                    <input type="text" id="district" placeholder="Quận/Huyện (*)" 
+                      oninvalid="this.setCustomValidity('Vui lòng điền thông tin')"
+                      oninput="this.setCustomValidity('')">
+                    <input type="text" id="city" placeholder="Tỉnh/Thành phố (*)" 
+                      oninvalid="this.setCustomValidity('Vui lòng điền thông tin')"
+                      oninput="this.setCustomValidity('')">
+                </div>
+            </div>
+
+            <div class="checkout-section">
+                <h2>2. Phương thức thanh toán </h2>
+                <div class="payment-options">
+                    <div class="radio-group">
+                        <input type="radio" id="paymentCOD" name="paymentMethod" value="COD" checked>
+                        <label for="paymentCOD">Thanh toán tiền mặt khi nhận hàng (COD)</label>
+                    </div>
+                    <div class="radio-group">
+                        <input type="radio" id="paymentTransfer" name="paymentMethod" value="Transfer">
+                        <label for="paymentTransfer">Chuyển khoản ngân hàng</label>
+                    </div>
+                    <div class="radio-group">
+                        <input type="radio" id="paymentOnline" name="paymentMethod" value="Online">
+                        <label for="paymentOnline">Thanh toán trực tuyến (Momo/ZaloPay/...)</label>
+                    </div>
+                </div>
+            </div>
+          </div>
+
+          <div class="checkout-column-sidebar">
+            <div class="checkout-section order-review-summary">
+                <h2>3. Sản phẩm</h2>
+                <div id="order-review" class="order-review">
+                  <div id="review-item-list">
+                  </div>
+    
+                  <div id="review-total-container">
+                  </div>
+                </div>
+                <button type="submit" class="checkout-btn finish-btn">HOÀN TẤT ĐẶT HÀNG</button>
+            </div>
+            <div id="qr-code-container" class="qr-code-container">
+              <div class="qr-image-frame">
+                <img src="/data/img/maqr.jpg" alt="Mã QR Thanh toán">
+                <p>Quét mã để thanh toán</p>
+              </div>
+              <div class="bank-info-text">
+                <p class="bank-info-divider">--- Hoặc chuyển khoản thủ công ---</p>
+                <p>
+                    <strong>Ngân hàng:</strong> 
+                    <span>Ngân hàng SGU</span>
+                </p>
+                <p>
+                    <strong>Số tài khoản:</strong> 
+                    <span>0123456789</span>
+                </p>
+                <p>
+                    <strong>Tên người hưởng:</strong> 
+                    <span>SGUphone Store</span>
+                </p>
+                <p>
+                    <strong>Nội dung:</strong> 
+                    <span>HOTEN-SĐT-THANHTOAN</span>
+                </p>
+                <p style="font-size: 13px;">Ví dụ: NGUYENVANA-0123456789-THANHTOAN</p>
+              </div>
+          </div>
+          </div>
+        </form>
+        </div>
+    </main>
+  </div>
+  <footer class="main-footer">
+    <p>&copy; 2025 SGUphone. Đồ án Lập trình Web và Ứng dụng.</p>
+    <div id="edit-modal-overlay" class="modal-overlay hidden">
+    <div class="edit-modal-box">
+      <h3>Chỉnh sửa tùy chọn sản phẩm</h3>
+      <div id="edit-modal-content">
+        </div>
+      <div class="edit-modal-actions">
+        <button class="modal-btn-cancel" onclick="closeEditModal()">Hủy</button>
+        <button class="modal-btn-save" onclick="saveCartEdit()">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+  <div id="confirm-delete-modal-overlay" class="modal-overlay hidden">
+    <div class="edit-modal-box" style="max-width: 450px;">
+    
+      <h3 id="confirm-modal-title" style="text-align: center; color: #dc3545;">
+          Xác nhận xóa
+      </h3>
+    
+      <p id="confirm-modal-message" style="font-size: 1.1em; text-align: center; margin: 20px 0;">
+        Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?
+      </p>
+    
+      <div class="edit-modal-actions">
+        <button class="modal-btn-cancel" onclick="closeConfirmModal()">Hủy</button>
+        <button id="confirm-delete-btn" class="modal-btn-danger">Xác nhận</button>
+      </div>
+
+    </div>
+  </div>
+  <div id="loading-modal-overlay" class="modal-overlay hidden">
+    <div class="edit-modal-box" style="max-width: 400px; text-align: center; padding: 40px;">
+    
+      <h3 id="loading-modal-title" style="text-align: center; color: var(--primary-color); margin-top: 0;">
+          Đang xử lý...
+      </h3>
+    
+      <p id="loading-modal-message" style="font-size: 1.1em; text-align: center; margin: 15px 0 0 0;">
+        Bạn đang được chuyển hướng đến cổng thanh toán. Vui lòng chờ...
+      </p>
+    
+    </div>
+  </div>
+  <div id="order-success-modal-overlay" class="modal-overlay hidden">
+    <div class="edit-modal-box" style="max-width: 450px; text-align: center; padding: 40px;">
+    
+      <i class="fas fa-check-circle" style="color: var(--success-color); font-size: 50px; margin-bottom: 20px;"></i>
+    
+      <h3 id="success-modal-title" style="text-align: center; color: var(--text-color); margin-top: 0;">
+          Đặt hàng thành công!
+      </h3>
+    
+      <p id="success-modal-message" style="font-size: 1.1em; text-align: center; margin: 15px 0 25px 0;">
+        Cảm ơn bạn đã mua hàng.
+      </p>
+    
+      <div class="edit-modal-actions" style="justify-content: center; gap: 15px;">
+          <button class="modal-btn-cancel" onclick="window.location.href='index.html'" style="background: var(--light-bg); color: var(--text-color);">Tiếp tục mua sắm</button>
+          <button id="view-order-btn" class="modal-btn-save" onclick="showOrderConfirmationPage()">Xem lại đơn hàng</button>
+      </div>
+
+  </div>
+  </div>
+  <div id="confirm-cancel-order-modal-overlay" class="modal-overlay hidden">
+      <div class="edit-modal-box" style="max-width: 450px;">
+  
+      <h3 id="confirm-cancel-title" style="text-align: center; color: #dc3545;">
+        Xác nhận Hủy đơn hàng
+      </h3>
+  
+      <p id="confirm-cancel-message" style="font-size: 1.1em; text-align: center; margin: 20px 0;">
+        Bạn có chắc chắn muốn hủy đơn hàng này không?
+      </p>
+  
+      <div class="edit-modal-actions">
+        <button class="modal-btn-cancel" onclick="closeCancelOrderModal()">Không</button>
+      
+        <button id="execute-cancel-btn" class="modal-btn-danger" onclick="executeCancelOrder()">Xác nhận Hủy</button>
+      </div>
+
+    </div>
+    </div>
+    <div id="success-modal-overlay" class="modal-overlay hidden">
+      <div class="modal-box">
+        <i id="modal-icon" class="fas fa-check-circle modal-icon"></i>
+        <h2 id="modal-title"></h2>
+        <p id="modal-message"></p>
+        <button id="modal-ok-btn" class="btn">OK</button>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+  <script src="cart.js"></script>
+</body>
+</html>
